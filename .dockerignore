@@ -1,0 +1,61 @@
+# Build artifacts
+target/
+*.class
+*.jar
+*.war
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Maven wrapper (keep for reproducible builds)
+.mvn/
+
+# Docker data volumes
+docker_data/
+
+# IDE files
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Documentation
+HELP.md
+FUTURE_IMPLEMENTATION_GUIDE.md
+*.md
+!README.md
+*.pdf
+*.jpg
+*.png
+
+# Environment files
+.env
+.env.template
+
+# Test files
+src/test/
+tests/
+
+# Datasets (not needed in container)
+Datasets/
+
+# Kiro specs
+.kiro/
+
+# Docker files (not needed in image)
+.dockerignore
+compose.yaml
+Dockerfile
+
+# Logs
+*.log
+logs/

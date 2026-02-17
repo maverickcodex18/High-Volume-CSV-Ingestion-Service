@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Uploader</title>
+</head>
+<body>
+<h2>High Volume Ingestion Service</h2>
+<form method="POST" action="/api/upload" enctype="multipart/form-data">
+    <label>Select CSV File:</label>
+    <input type="file" name="file" accept=".csv" required>
+    <br><br>
+    <button type="submit">Upload CSV</button>
+</form>
+</body>
+</html>
