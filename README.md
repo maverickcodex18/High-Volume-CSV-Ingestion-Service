@@ -33,6 +33,8 @@ curl -X POST http://localhost:8080/api/query \
 ```
 
 ## Architecture
+- Check Architecture.jpg
+
 
 The service uses a streaming architecture:
 - **Kafka** for message queuing and data streaming
