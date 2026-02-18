@@ -13,7 +13,11 @@ services:
       environment:
         - SERVER_PORT=8080
         - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+          # Database Connection
         - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/${POSTGRES_DB}?reWriteBatchedInserts=true
+          # CRITICAL FIX: Pass these variables to Spring Boot so it can authenticate
+        - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
+        - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
       volumes:
         - "${BASE_DIR}/build:/var/lib/build/data"
       networks:
@@ -73,12 +77,13 @@ services:
      image: 'postgres:15-alpine'
      container_name: postgres_db
      environment:
-       - 'POSTGRES_DB=${POSTGRES_DB}'
-       - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
-       - 'POSTGRES_USER=${POSTGRES_USER}'
+       - POSTGRES_DB=${POSTGRES_DB}
+       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+       - POSTGRES_USER=${POSTGRES_USER}
      ports:
        - '5432:5432'
      healthcheck:
+       # CRITICAL FIX: Corrected syntax for healthcheck command
        test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
        interval: 10s
        timeout: 5s

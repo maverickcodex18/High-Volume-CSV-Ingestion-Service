@@ -97,7 +97,7 @@ Streaming processes the file byte-by-byte or line-by-line as it flows from the n
 ## HTTPSERVLETREQUEST vs MultipartFile Class
 
 1. To ensure Pure Streaming   
-2. No buffering/storing of data (not even single byte)
+2. No buffering/storing of data (not even single byte) in the system
 
 ## Why JDBC instead of JPA ?
 
@@ -458,7 +458,14 @@ CSV File Upload
 
 # **Future Scope**
 
-1. Batch Insert Service instead of Line by Line Insert  
+1. Bulk Insert Service instead of Line by Line Insert  
+   1. Create a Bulk Insert method , that will insert all collected line from kafka in every 5 seconds.  
+   2. All the collected lines will be stored in a Data Structure (DS)  
+   3. There will be 2 kinds of operations to be performed in DS  
+      1. Operation 1: Push the String line to DS  
+      2. Operation 2: Bulk Insert from DS to Postgres  
+   4. DS should be under **mutex lock : Critical Section for Synchronization**  
+      1. Either **Operation 1** will be triggered at a time or **Operation 2**  
 2. TestContainers for Integrated Testing  
 3. OpenSearch Integration
 

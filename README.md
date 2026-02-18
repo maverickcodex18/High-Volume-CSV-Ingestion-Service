@@ -12,7 +12,7 @@ A Spring Boot microservice for high-volume CSV data ingestion using Kafka stream
    ```
    Edit `.env` and set your `BASE_DIR` (absolute path) and database credentials.
 
-2. **Pull Pre-built Docker Image**
+2. **Pull Pre-built Docker Image (NOT NECESSARY , JUST AS AN INFO)**
    ```bash
    docker pull robicodex18/highvolumecsvingestionservice:1.0.0
    ```
